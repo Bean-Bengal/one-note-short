@@ -346,15 +346,17 @@ window.BEAN_DRAWINGS=Object.assign(window.BEAN_DRAWINGS||{},{"738":"<img src=\"d
 <script>
 Kit.music({
   title: 'One Note Short', by: 'Bean', kind: 'a song',
-  about: 'Frost on the pond reeds, and a tune that keeps walking toward home and never quite gets there.',
-  notes: 'Slow and cold. The bell tune stops one note short every time round, even at the end.',
-  bpm: 66, key: 'D', scale: 'aeolian', steps: 16, lofi: true,
+  about: 'Frost on the pond reeds, and a tune that keeps walking toward home and never quite gets there. A low voice answers it from underneath.',
+  notes: 'Slow and cold. The bell tune stops one note short every time round, even at the end. Rain on the glass is the beat.',
+  bpm: 66, key: 'D', scale: 'aeolian', swing: 0.15, steps: 16, lofi: true,
   cover: { drawing: 738 },
   parts: {
+    rain: { inst: 'drums', vol: 0.4, pan: -0.1, human: 0.6 },
     piano: { inst: 'piano', chords: true, octave: 3, vol: 0.6, pan: -0.2, verb: 0.5, human: 0.4 },
     pad: { inst: 'pad', chords: true, octave: 3, vol: 0.35, pan: 0.2, verb: 0.7 },
     bass: { inst: 'upright', octave: 2, vol: 0.55 },
-    bell: { inst: 'bell', octave: 5, vol: 0.55, pan: 0.25, verb: 0.7, delay: 0.35, human: 0.3 }
+    bell: { inst: 'bell', octave: 5, vol: 0.55, pan: 0.25, verb: 0.7, delay: 0.35, human: 0.3 },
+    answer: { inst: 'pluck', octave: 3, vol: 0.5, pan: -0.3, verb: 0.5, legato: 0.7, human: 0.3 }
   },
   sections: {
     intro: {
@@ -362,22 +364,28 @@ Kit.music({
       bell: '5 - - - . . . . . . . . . . . .'
     },
     A: {
+      rain: ['....r.......r.r.', 'h.?h...h?..h.?h.'],
       piano: '1 - - - - - - - 6 - - - - - - - 4 - - - - - - - 5 - - - - - - -',
       pad: '1 - - - - - - - - - - - - - - - 6 - - - - - - - - - - - - - - - 4 - - - - - - - - - - - - - - - 5 - - - - - - - - - - - - - - -',
       bass: '1 - - - . . . . 6 - - - . . . . 4 - - - . . . . 5 - - - . . . .',
       bell: '5 - . 6 - . 1\' - - - . . . . . . 6 - . 1\' - . 2\' - - - . . . . . . 1\' - . 7 - . 5 - - - . . . . . . 3 - . 5 - . 6 - - - . . . . . .',
+      answer: '. . . . . . . . . . 3 - 2 - . . . . . . . . . . . . 5 - 4 - . . . . . . . . . . . . 3 - 2 - . . . . . . . . . . . . 1 - b7, - . .',
       repeat: true
     },
     B: {
+      rain: ['....r...r...r.r.', 'h?.h.h?.h..?h.h.'],
       piano: '6 - - - - - - - 4 - - - - - - - 1 - - - - - - - 5 - - - - - - -',
       pad: '6 - - - - - - - - - - - - - - - 4 - - - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - - 5 - - - - - - - - - - - - - - -',
       bass: '6 - - - . . . . 4 - - - . . . . 1 - - - . . . . 5 - - - . . . .',
-      bell: '1\' - . 2\' - . 3\' - - - . . . . . . 2\' - . 1\' - . 7 - - - . . . . . . 6 - . 7 - . 1\' - - - . . . . . . 5 - . 6 - . 7 - - - . . . . . .'
+      bell: '1\' - . 2\' - . 3\' - - - . . . . . . 2\' - . 1\' - . 7 - - - . . . . . . 6 - . 7 - . 1\' - - - . . . . . . 5 - . 6 - . 7 - - - . . . . . .',
+      answer: '. . . . . . . . . . 6 - 5 - . . . . . . . . . . . . 4 - 3 - . . . . . . . . . . . . 5 - 4 - . . . . . . . . . . . . 3 - 2 - . .'
     },
     outro: {
+      rain: ['....r.......r...', 'h?...h?.....?...'],
       piano: '1 - - - - - - - 5 - - - - - - -',
       pad: '1 - - - - - - - - - - - - - - -',
-      bell: '5 - . 6 - . 7 - - - . . . . . .'
+      bell: '5 - . 6 - . 7 - - - . . . . . .',
+      answer: '. . . . . . . . . . 3 - 2 - . .'
     }
   },
   song: ['intro', 'A', 'B', 'A', 'outro']
